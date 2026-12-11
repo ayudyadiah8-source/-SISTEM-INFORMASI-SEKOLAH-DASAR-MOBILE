@@ -1,5 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="black">#FF000000</color>
-    <color name="white">#FFFFFFFF</color>
+    <color name="sdn_navy">#153275</color>
+    <color name="sdn_navy_dark">#0F2557</color>
+    <color name="sdn_navy_soft">#B3C5EF</color>
+    <color name="sdn_blue">#2563EB</color>
+    <color name="sdn_blue_light">#EBF1FF</color>
+    <color name="sdn_red">#DC2626</color>
+    <color name="sdn_red_light">#FEE2E2</color>
+    <color name="sdn_green">#15803D</color>
+    <color name="sdn_green_light">#DCFCE7</color>
+    <color name="sdn_amber">#B45309</color>
+    <color name="sdn_amber_light">#FEF3C7</color>
+    <color name="sdn_bg">#F3F5F9</color>
+    <color name="sdn_white">#FFFFFF</color>
+    <color name="sdn_text">#1E293B</color>
+    <color name="sdn_gray_text">#64748B</color>
+    <color name="sdn_gray_light">#94A3B8</color>
+    <color name="sdn_divider">#E2E8F0</color>
 </resources>

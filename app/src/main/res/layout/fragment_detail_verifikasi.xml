@@ -1,0 +1,345 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/sdn_bg"
+    android:orientation="vertical">
+
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/toolbarDetail"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        android:background="@color/sdn_navy"
+        app:navigationIcon="@drawable/ic_arrow_back"
+        app:navigationIconTint="@color/sdn_white"
+        app:title="Detail Pengajuan"
+        app:titleTextColor="@color/sdn_white" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/tvJenisPengajuan"
+                    style="@style/SDN.Text.Title"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Daftar Ulang"
+                    android:textSize="18sp" />
+
+                <TextView
+                    android:id="@+id/tvBadgeStatusDetail"
+                    style="@style/SDN.Badge"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" />
+            </LinearLayout>
+
+            <com.google.android.material.card.MaterialCardView
+                style="@style/SDN.Card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
+                    <TextView
+                        style="@style/SDN.Text.Section"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Data Siswa" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            style="@style/SDN.Text.Caption"
+                            android:layout_width="110dp"
+                            android:layout_height="wrap_content"
+                            android:text="Nama" />
+
+                        <TextView
+                            android:id="@+id/tvDetailNama"
+                            style="@style/SDN.Text.Label"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            style="@style/SDN.Text.Caption"
+                            android:layout_width="110dp"
+                            android:layout_height="wrap_content"
+                            android:text="NISN" />
+
+                        <TextView
+                            android:id="@+id/tvDetailNisn"
+                            style="@style/SDN.Text.Label"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            style="@style/SDN.Text.Caption"
+                            android:layout_width="110dp"
+                            android:layout_height="wrap_content"
+                            android:text="Tanggal Lahir" />
+
+                        <TextView
+                            android:id="@+id/tvDetailTglLahir"
+                            style="@style/SDN.Text.Label"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            style="@style/SDN.Text.Caption"
+                            android:layout_width="110dp"
+                            android:layout_height="wrap_content"
+                            android:text="Kelas" />
+
+                        <TextView
+                            android:id="@+id/tvDetailKelas"
+                            style="@style/SDN.Text.Label"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            style="@style/SDN.Text.Caption"
+                            android:layout_width="110dp"
+                            android:layout_height="wrap_content"
+                            android:text="Sekolah Asal" />
+
+                        <TextView
+                            android:id="@+id/tvDetailAsal"
+                            style="@style/SDN.Text.Label"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            style="@style/SDN.Text.Caption"
+                            android:layout_width="110dp"
+                            android:layout_height="wrap_content"
+                            android:text="Wali" />
+
+                        <TextView
+                            android:id="@+id/tvDetailWali"
+                            style="@style/SDN.Text.Label"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            style="@style/SDN.Text.Caption"
+                            android:layout_width="110dp"
+                            android:layout_height="wrap_content"
+                            android:text="WhatsApp" />
+
+                        <TextView
+                            android:id="@+id/tvDetailWa"
+                            style="@style/SDN.Text.Label"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            style="@style/SDN.Text.Caption"
+                            android:layout_width="110dp"
+                            android:layout_height="wrap_content"
+                            android:text="Diajukan" />
+
+                        <TextView
+                            android:id="@+id/tvDetailDiajukan"
+                            style="@style/SDN.Text.Label"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1" />
+                    </LinearLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <com.google.android.material.card.MaterialCardView
+                style="@style/SDN.Card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
+                    <TextView
+                        style="@style/SDN.Text.Section"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Dokumen" />
+
+                    <TextView
+                        android:id="@+id/tvLabelDok1"
+                        style="@style/SDN.Text.Label"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp" />
+
+                    <ImageView
+                        android:id="@+id/ivDokumen1"
+                        android:layout_width="match_parent"
+                        android:layout_height="180dp"
+                        android:layout_marginTop="6dp"
+                        android:background="@color/sdn_blue_light"
+                        android:contentDescription="Dokumen 1"
+                        android:scaleType="centerCrop" />
+
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/chipAi1"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:clickable="false" />
+
+                    <TextView
+                        android:id="@+id/tvLabelDok2"
+                        style="@style/SDN.Text.Label"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp" />
+
+                    <ImageView
+                        android:id="@+id/ivDokumen2"
+                        android:layout_width="match_parent"
+                        android:layout_height="180dp"
+                        android:layout_marginTop="6dp"
+                        android:background="@color/sdn_blue_light"
+                        android:contentDescription="Dokumen 2"
+                        android:scaleType="centerCrop" />
+
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/chipAi2"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:clickable="false" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/tilCatatan"
+                style="@style/SDN.Input"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:hint="Catatan / alasan penolakan"
+                app:boxBackgroundColor="@color/sdn_white">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/etCatatan"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="textMultiLine"
+                    android:minLines="2" />
+            </com.google.android.material.textfield.TextInputLayout>
+        </LinearLayout>
+    </ScrollView>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/sdn_white"
+        android:elevation="8dp"
+        android:orientation="horizontal"
+        android:padding="12dp">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnTolak"
+            style="@style/SDN.Button.Outline"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="6dp"
+            android:layout_weight="1"
+            android:text="Tolak"
+            android:textColor="@color/sdn_red"
+            app:strokeColor="@color/sdn_red" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnSetujui"
+            style="@style/SDN.Button"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="6dp"
+            android:layout_weight="1"
+            android:text="Setujui" />
+    </LinearLayout>
+</LinearLayout>

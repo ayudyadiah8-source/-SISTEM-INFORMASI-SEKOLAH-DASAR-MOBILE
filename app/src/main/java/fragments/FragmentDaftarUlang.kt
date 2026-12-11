@@ -34,7 +34,7 @@ class FragmentDaftarUlang : Fragment() {
     private var _b: FragmentDaftarUlangBinding? = null
     private val b get() = _b!!
 
-    private val baseUrl = "http://192.168.40.69:8000/api/pendaftaran"
+    private val baseUrl = "http://192.168.100.6:8000/api/pendaftaran"
 
     // Konfigurasi Supabase Anda
     private val supabase = createSupabaseClient(

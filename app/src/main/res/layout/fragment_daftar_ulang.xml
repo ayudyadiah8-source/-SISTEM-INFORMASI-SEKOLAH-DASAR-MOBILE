@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:fillViewport="true">
@@ -8,352 +9,443 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="20dp">
+        android:paddingHorizontal="16dp"
+        android:paddingBottom="24dp">
 
-        <TextView
+        <!-- LANGKAH 0: cek NISN -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/llCekNisn"
+            style="@style/SDN.Card"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="FORMULIR PENDAFTARAN"
-            android:textColor="@color/sdn_navy"
-            android:textSize="18sp"
-            android:textStyle="bold" />
+            android:layout_height="wrap_content">
 
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
-            android:layout_marginBottom="16dp"
-            android:text="Silakan lengkapi data diri dan unggah berkas dengan benar."
-            android:textColor="@color/sdn_gray_text"
-            android:textSize="12sp" />
-
-        <!-- Nomor Pendaftaran -->
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Nomor Pendaftaran"
-            android:textColor="@color/sdn_navy"
-            android:textStyle="bold" />
-
-        <EditText
-            android:id="@+id/edNoPendaftaran"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:hint="Contoh: PPDB-2026-001"
-            android:importantForAutofill="no"
-            android:inputType="textCapCharacters" />
-
-        <!-- NISN -->
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:text="NISN"
-            android:textColor="@color/sdn_navy"
-            android:textStyle="bold" />
-
-        <EditText
-            android:id="@+id/edNisn"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:hint="Masukkan NISN"
-            android:importantForAutofill="no"
-            android:inputType="number"
-            android:maxLength="10" />
-
-        <!-- Nama Lengkap Siswa -->
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:text="Nama Lengkap Siswa"
-            android:textColor="@color/sdn_navy"
-            android:textStyle="bold" />
-
-        <EditText
-            android:id="@+id/edNamaSiswa"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:hint="Masukkan Nama Lengkap"
-            android:importantForAutofill="no"
-            android:inputType="textPersonName|textCapWords" />
-
-        <!-- Jenis Kelamin -->
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:text="Jenis Kelamin"
-            android:textColor="@color/sdn_navy"
-            android:textStyle="bold" />
-
-        <RadioGroup
-            android:id="@+id/rgJenisKelamin"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="horizontal">
-
-            <RadioButton
-                android:id="@+id/rbLaki"
-                android:layout_width="wrap_content"
+            <LinearLayout
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Laki-laki" />
+                android:orientation="vertical"
+                android:padding="20dp">
 
-            <RadioButton
-                android:id="@+id/rbPerempuan"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="16dp"
-                android:text="Perempuan" />
-        </RadioGroup>
+                <TextView
+                    style="@style/SDN.Text.Section"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Cek NISN Siswa" />
 
-        <!-- Tanggal Lahir -->
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:text="Tanggal Lahir"
-            android:textColor="@color/sdn_navy"
-            android:textStyle="bold" />
+                <TextView
+                    style="@style/SDN.Text.Body"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="Masukkan NISN yang sudah terdaftar pada daftar PPDB untuk membuka formulir daftar ulang." />
 
-        <EditText
-            android:id="@+id/edTanggalLahir"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:clickable="true"
-            android:focusable="false"
-            android:hint="Pilih tanggal lahir"
-            android:importantForAutofill="no"
-            android:inputType="none" />
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/tilNisnCek"
+                    style="@style/SDN.Input"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp"
+                    android:hint="NISN (10 digit)">
 
-        <!-- Jenjang / Kelas -->
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:text="Jenjang / Kelas"
-            android:textColor="@color/sdn_navy"
-            android:textStyle="bold" />
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/etNisnCek"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:inputType="number"
+                        android:maxLength="10" />
+                </com.google.android.material.textfield.TextInputLayout>
 
-        <Spinner
-            android:id="@+id/spinnerKelas"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content" />
+                <TextView
+                    android:id="@+id/tvPesanNisn"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:textColor="@color/sdn_red"
+                    android:textSize="12sp"
+                    android:visibility="gone" />
 
-        <!-- Asal Sekolah -->
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:text="Asal Sekolah (TK/RA)"
-            android:textColor="@color/sdn_navy"
-            android:textStyle="bold" />
+                <com.google.android.material.progressindicator.LinearProgressIndicator
+                    android:id="@+id/progressCek"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:indeterminate="true"
+                    android:visibility="gone" />
 
-        <AutoCompleteTextView
-            android:id="@+id/autoAsalSekolah"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:hint="Nama TK asal"
-            android:importantForAutofill="no"
-            android:inputType="textCapWords" />
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnCekNisn"
+                    style="@style/SDN.Button"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp"
+                    android:text="Cek NISN" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
 
-        <!-- Nama Wali -->
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:text="Nama Orang Tua / Wali"
-            android:textColor="@color/sdn_navy"
-            android:textStyle="bold" />
-
-        <EditText
-            android:id="@+id/edNamaWali"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:hint="Ayah/Ibu/Wali"
-            android:importantForAutofill="no"
-            android:inputType="textPersonName|textCapWords" />
-
-        <!-- Nomor WhatsApp -->
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:text="Nomor WhatsApp"
-            android:textColor="@color/sdn_navy"
-            android:textStyle="bold" />
-
-        <EditText
-            android:id="@+id/edNoWa"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:hint="08xxxxxxxx"
-            android:importantForAutofill="no"
-            android:inputType="phone" />
-
-        <View
-            android:layout_width="match_parent"
-            android:layout_height="1dp"
-            android:layout_marginTop="20dp"
-            android:background="#E0E0E0" />
-
-        <!-- Unggah Berkas -->
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:text="Unggah Berkas"
-            android:textColor="@color/sdn_navy"
-            android:textSize="16sp"
-            android:textStyle="bold" />
-
-        <!-- BERKAS 1 -->
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:text="1. Akta Kelahiran"
-            android:textColor="@color/sdn_navy"
-            android:textStyle="bold" />
-
-        <TextView
-            android:id="@+id/tvBerkas1"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Belum ada berkas dipilih"
-            android:textColor="#90A4AE"
-            android:textSize="12sp" />
-
+        <!-- FORM 3 LANGKAH -->
         <LinearLayout
+            android:id="@+id/llForm"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
-            android:orientation="horizontal">
+            android:orientation="vertical"
+            android:visibility="gone">
 
-            <Button
-                android:id="@+id/btnKamera1"
-                android:layout_width="0dp"
+            <!-- Stepper -->
+            <LinearLayout
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:text="Kamera" />
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingVertical="4dp">
 
-            <Button
-                android:id="@+id/btnGaleri1"
-                android:layout_width="0dp"
+                <TextView
+                    android:id="@+id/tvStep1"
+                    android:layout_width="26dp"
+                    android:layout_height="26dp"
+                    android:background="@drawable/bg_circle_navy"
+                    android:gravity="center"
+                    android:text="1"
+                    android:textColor="@color/sdn_white"
+                    android:textSize="11sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvLabel1"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="6dp"
+                    android:text="Data Diri"
+                    android:textColor="@color/sdn_navy"
+                    android:textSize="11sp"
+                    android:textStyle="bold" />
+
+                <View
+                    android:layout_width="0dp"
+                    android:layout_height="1dp"
+                    android:layout_marginHorizontal="8dp"
+                    android:layout_weight="1"
+                    android:background="@color/sdn_divider" />
+
+                <TextView
+                    android:id="@+id/tvStep2"
+                    android:layout_width="26dp"
+                    android:layout_height="26dp"
+                    android:background="@drawable/bg_circle_gray"
+                    android:gravity="center"
+                    android:text="2"
+                    android:textColor="@color/sdn_gray_text"
+                    android:textSize="11sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvLabel2"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="6dp"
+                    android:text="Berkas"
+                    android:textColor="@color/sdn_gray_text"
+                    android:textSize="11sp" />
+
+                <View
+                    android:layout_width="0dp"
+                    android:layout_height="1dp"
+                    android:layout_marginHorizontal="8dp"
+                    android:layout_weight="1"
+                    android:background="@color/sdn_divider" />
+
+                <TextView
+                    android:id="@+id/tvStep3"
+                    android:layout_width="26dp"
+                    android:layout_height="26dp"
+                    android:background="@drawable/bg_circle_gray"
+                    android:gravity="center"
+                    android:text="3"
+                    android:textColor="@color/sdn_gray_text"
+                    android:textSize="11sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvLabel3"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="6dp"
+                    android:text="Konfirmasi"
+                    android:textColor="@color/sdn_gray_text"
+                    android:textSize="11sp" />
+            </LinearLayout>
+
+            <!-- Langkah 1: Data diri -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/llStep1"
+                style="@style/SDN.Card"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="8dp"
-                android:layout_weight="1"
-                android:text="Galeri" />
+                android:layout_marginTop="12dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
+                    <TextView
+                        style="@style/SDN.Text.Section"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Data Pendaftar" />
+
+                    <com.google.android.material.textfield.TextInputLayout
+                        style="@style/SDN.Input"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="14dp"
+                        android:enabled="false"
+                        android:hint="Nomor Pendaftaran">
+
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/etNoPendaftaran"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:enabled="false" />
+                    </com.google.android.material.textfield.TextInputLayout>
+
+                    <com.google.android.material.textfield.TextInputLayout
+                        style="@style/SDN.Input"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:enabled="false"
+                        android:hint="NISN">
+
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/etNisn"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:enabled="false" />
+                    </com.google.android.material.textfield.TextInputLayout>
+
+                    <com.google.android.material.textfield.TextInputLayout
+                        style="@style/SDN.Input"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:enabled="false"
+                        android:hint="Nama Lengkap Siswa">
+
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/etNamaSiswa"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:enabled="false" />
+                    </com.google.android.material.textfield.TextInputLayout>
+
+                    <TextView
+                        style="@style/SDN.Text.Label"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="14dp"
+                        android:text="Jenis Kelamin *" />
+
+                    <com.google.android.material.button.MaterialButtonToggleGroup
+                        android:id="@+id/tgJenisKelamin"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        app:singleSelection="true">
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnLaki"
+                            style="?attr/materialButtonOutlinedStyle"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="Laki-laki" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnPerempuan"
+                            style="?attr/materialButtonOutlinedStyle"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="Perempuan" />
+                    </com.google.android.material.button.MaterialButtonToggleGroup>
+
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:id="@+id/tilTanggalLahir"
+                        style="@style/SDN.Input"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:hint="Tanggal Lahir *"
+                        app:endIconDrawable="@drawable/ic_event"
+                        app:endIconMode="custom">
+
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/etTanggalLahir"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:clickable="true"
+                            android:focusable="false"
+                            android:inputType="none" />
+                    </com.google.android.material.textfield.TextInputLayout>
+
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:id="@+id/tilKelas"
+                        style="@style/SDN.Input.Dropdown"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:hint="Jenjang / Kelas *">
+
+                        <AutoCompleteTextView
+                            android:id="@+id/actvKelas"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:inputType="none" />
+                    </com.google.android.material.textfield.TextInputLayout>
+
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:id="@+id/tilAsalSekolah"
+                        style="@style/SDN.Input"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:hint="Asal Sekolah (TK/RA) *">
+
+                        <AutoCompleteTextView
+                            android:id="@+id/actvAsalSekolah"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:completionThreshold="1"
+                            android:inputType="text" />
+                    </com.google.android.material.textfield.TextInputLayout>
+
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:id="@+id/tilNamaWali"
+                        style="@style/SDN.Input"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:hint="Nama Orang Tua / Wali *">
+
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/etNamaWali"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:inputType="textPersonName" />
+                    </com.google.android.material.textfield.TextInputLayout>
+
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:id="@+id/tilNoWhatsapp"
+                        style="@style/SDN.Input"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:hint="Nomor WhatsApp *">
+
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/etNoWhatsapp"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:inputType="phone" />
+                    </com.google.android.material.textfield.TextInputLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Langkah 2: Berkas -->
+            <LinearLayout
+                android:id="@+id/llStep2"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <include
+                    android:id="@+id/uploadAkta"
+                    layout="@layout/layout_upload_card"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp" />
+
+                <include
+                    android:id="@+id/uploadKk"
+                    layout="@layout/layout_upload_card"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp" />
+            </LinearLayout>
+
+            <!-- Langkah 3: Konfirmasi -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/llStep3"
+                style="@style/SDN.Card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:visibility="gone">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
+                    <TextView
+                        style="@style/SDN.Text.Section"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Konfirmasi Data" />
+
+                    <TextView
+                        android:id="@+id/tvRingkasan"
+                        style="@style/SDN.Text.Body"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:lineSpacingExtra="4dp" />
+
+                    <com.google.android.material.checkbox.MaterialCheckBox
+                        android:id="@+id/cbPernyataan"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:text="Saya menyatakan seluruh data dan dokumen yang saya isi dan unggah adalah benar dan dapat dipertanggungjawabkan."
+                        android:textColor="@color/sdn_gray_text"
+                        android:textSize="12sp" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <com.google.android.material.progressindicator.LinearProgressIndicator
+                android:id="@+id/progressKirim"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:indeterminate="true"
+                android:visibility="gone" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:orientation="horizontal">
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnKembali"
+                    style="@style/SDN.Button.Outline"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="6dp"
+                    android:layout_weight="1"
+                    android:text="Kembali" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnLanjut"
+                    style="@style/SDN.Button"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="6dp"
+                    android:layout_weight="1"
+                    android:text="Lanjut" />
+            </LinearLayout>
         </LinearLayout>
-
-        <!-- BERKAS 2 -->
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:text="2. Kartu Keluarga"
-            android:textColor="@color/sdn_navy"
-            android:textStyle="bold" />
-
-        <TextView
-            android:id="@+id/tvBerkas2"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Belum ada berkas dipilih"
-            android:textColor="#90A4AE"
-            android:textSize="12sp" />
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
-            android:orientation="horizontal">
-
-            <Button
-                android:id="@+id/btnKamera2"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:text="Kamera" />
-
-            <Button
-                android:id="@+id/btnGaleri2"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="8dp"
-                android:layout_weight="1"
-                android:text="Galeri" />
-        </LinearLayout>
-
-        <View
-            android:layout_width="match_parent"
-            android:layout_height="1dp"
-            android:layout_marginTop="20dp"
-            android:background="#E0E0E0" />
-
-        <!-- Jadwal Verifikasi -->
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:text="Jadwal Verifikasi"
-            android:textColor="@color/sdn_navy"
-            android:textSize="16sp"
-            android:textStyle="bold" />
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:orientation="horizontal">
-
-            <EditText
-                android:id="@+id/edTanggalVerifikasi"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:clickable="true"
-                android:focusable="false"
-                android:hint="Tanggal"
-                android:importantForAutofill="no"
-                android:inputType="none" />
-
-            <EditText
-                android:id="@+id/edJamVerifikasi"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="8dp"
-                android:layout_weight="1"
-                android:clickable="true"
-                android:focusable="false"
-                android:hint="Jam"
-                android:importantForAutofill="no"
-                android:inputType="none" />
-        </LinearLayout>
-
-        <ProgressBar
-            android:id="@+id/progressUpload"
-            style="?android:attr/progressBarStyleHorizontal"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:visibility="gone" />
-
-        <CheckBox
-            android:id="@+id/cbSetuju"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:text="Data yang saya isi benar." />
-
-        <Button
-            android:id="@+id/btnKirim"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:backgroundTint="@color/sdn_red"
-            android:text="Kirim Pendaftaran"
-            android:textColor="@color/sdn_white" />
-
     </LinearLayout>
 </ScrollView>

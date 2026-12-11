@@ -32,7 +32,7 @@ class FragmentStatus : Fragment() {
 
     companion object {
         // Disamakan dengan FragmentDaftarUlang.kt: IP:PORT artisan serve
-        private const val API_URL = "http://192.168.40.69:8000/api/pendaftaran"
+        private const val API_URL = "http://192.168.100.6:8000/api/pendaftaran"
     }
 
     override fun onCreateView(

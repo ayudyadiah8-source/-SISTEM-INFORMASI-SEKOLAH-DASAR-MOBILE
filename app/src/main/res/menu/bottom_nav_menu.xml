@@ -1,25 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Letakkan file ini di: app/src/main/res/menu/bottom_nav_menu.xml -->
 <menu xmlns:android="http://schemas.android.com/apk/res/android">
-
-    <item
-        android:id="@+id/navBeranda"
-        android:icon="@android:drawable/ic_menu_myplaces"
-        android:title="Beranda" />
-
-    <item
-        android:id="@+id/navDaftarUlang"
-        android:icon="@android:drawable/ic_menu_edit"
-        android:title="Daftar Ulang" />
-
-    <item
-        android:id="@+id/navStatus"
-        android:icon="@android:drawable/ic_menu_recent_history"
-        android:title="Status" />
-
-    <item
-        android:id="@+id/navProfil"
-        android:icon="@android:drawable/ic_menu_manage"
-        android:title="Profil" />
-
+    <item android:id="@+id/nav_beranda" android:icon="@drawable/ic_home" android:title="Beranda" />
+    <item android:id="@+id/nav_profil_sekolah" android:icon="@drawable/ic_school" android:title="Sekolah" />
+    <item android:id="@+id/nav_guru" android:icon="@drawable/ic_groups" android:title="Guru" />
+    <item android:id="@+id/nav_registrasi" android:icon="@drawable/ic_how_to_reg" android:title="Registrasi" />
+    <item android:id="@+id/nav_chatbot" android:icon="@drawable/ic_chat" android:title="Asisten" />
 </menu>

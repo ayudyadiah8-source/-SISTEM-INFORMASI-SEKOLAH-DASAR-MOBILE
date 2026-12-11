@@ -6,13 +6,17 @@
     android:layout_height="match_parent"
     android:orientation="vertical">
 
-    <!-- Tempat Fragment ditampilkan dan diganti-ganti -->
     <FrameLayout
         android:id="@+id/fragmentContainer"
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
-        android:background="@color/sdn_white" />
+        android:background="@color/sdn_bg" />
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="@color/sdn_divider" />
 
     <com.google.android.material.bottomnavigation.BottomNavigationView
         android:id="@+id/bottomNav"
@@ -21,6 +25,5 @@
         android:background="@color/sdn_white"
         app:itemIconTint="@color/bottom_nav_item_color"
         app:itemTextColor="@color/bottom_nav_item_color"
-        app:menu="@menu/bottom_nav_menu" />
-
+        app:labelVisibilityMode="labeled" />
 </LinearLayout>

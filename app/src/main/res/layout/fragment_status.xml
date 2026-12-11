@@ -1,50 +1,41 @@
-<?xml version="1.0" encoding="utf-8"?>
-<!-- Letakkan di: app/src/main/res/layout/fragment_status.xml -->
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:padding="20dp">
-
-    <RelativeLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginBottom="12dp">
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_alignParentStart="true"
-            android:layout_centerVertical="true"
-            android:text="STATUS DAFTAR ULANG"
-            android:textColor="@color/sdn_navy"
-            android:textSize="18sp"
-            android:textStyle="bold" />
-
-        <!-- FITUR 12: Tombol untuk memicu PopupMenu -->
-        <ImageButton
-            android:id="@+id/btnMenuPopup"
-            android:layout_width="40dp"
-            android:layout_height="40dp"
-            android:layout_alignParentEnd="true"
-            android:background="?attr/selectableItemBackgroundBorderless"
-            android:src="@android:drawable/ic_menu_more"
-            android:contentDescription="Menu Lainnya" />
-
-    </RelativeLayout>
-
-    <TextView
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginBottom="12dp"
-        android:text="Ketuk dan tahan salah satu baris untuk melihat opsi."
-        android:textColor="#90A4AE"
-        android:textSize="12sp" />
-
-    <!-- FITUR 9: ListView -->
-    <ListView
-        android:id="@+id/listStatus"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent" />
-
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="match_parent" android:background="#FFFFFF" android:orientation="vertical">
+    <!--  1. TOP APP BAR  -->
+    <LinearLayout android:layout_width="match_parent" android:layout_height="64dp" android:background="#153275" android:gravity="center_vertical" android:orientation="horizontal" android:paddingHorizontal="16dp">
+        <androidx.cardview.widget.CardView android:layout_width="40dp" android:layout_height="40dp" app:cardBackgroundColor="#FFFFFF" app:cardCornerRadius="20dp" app:cardElevation="0dp">
+            <ImageView android:layout_width="22dp" android:layout_height="22dp" android:layout_gravity="center" android:src="@android:drawable/ic_secure" app:tint="#153275"/>
+        </androidx.cardview.widget.CardView>
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="12dp" android:layout_weight="1" android:orientation="vertical">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="SDN POJOK 2" android:textColor="#FFFFFF" android:textSize="16sp" android:textStyle="bold"/>
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Kota Kediri" android:textColor="#B3C5EF" android:textSize="12sp"/>
+        </LinearLayout>
+        <ImageButton android:id="@+id/btnSearchStatus" android:layout_width="40dp" android:layout_height="40dp" android:background="?attr/selectableItemBackgroundBorderless" android:src="@android:drawable/ic_menu_search" app:tint="#FFFFFF"/>
+        <ImageButton android:id="@+id/btnNotifStatus" android:layout_width="40dp" android:layout_height="40dp" android:background="?attr/selectableItemBackgroundBorderless" android:src="@android:drawable/ic_popup_reminder" app:tint="#FFFFFF"/>
+    </LinearLayout>
+    <!--  Garis Pembatas Merah  -->
+    <View android:layout_width="match_parent" android:layout_height="3dp" android:background="#DC2626"/>
+    <!--  2. JUDUL HALAMAN & TOMBOL FILTER (PopupMenu / OptionsMenu)  -->
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal" android:paddingHorizontal="16dp" android:paddingVertical="14dp">
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Status Daftar Ulang" android:textColor="#153275" android:textSize="18sp" android:textStyle="bold"/>
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="Ketuk dan tahan baris untuk melihat opsi" android:textColor="#64748B" android:textSize="12sp"/>
+        </LinearLayout>
+        <!--  Tombol Filter untuk memunculkan PopupMenu  -->
+        <Button android:id="@+id/btnFilterStatus" android:layout_width="wrap_content" android:layout_height="38dp" android:backgroundTint="#EFF6FF" android:text="⚙ Filter" android:textAllCaps="false" android:textColor="#153275" android:textSize="12sp" android:textStyle="bold"/>
+    </LinearLayout>
+    <!--  3. BARIS BADGE RINGKASAN STATUS  -->
+    <HorizontalScrollView android:layout_width="match_parent" android:layout_height="wrap_content" android:background="#F8FAFC" android:paddingHorizontal="12dp" android:paddingVertical="10dp" android:scrollbars="none">
+        <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="horizontal">
+            <TextView android:id="@+id/tvBadgeDiterima" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginHorizontal="4dp" android:background="#DCFCE7" android:paddingHorizontal="12dp" android:paddingVertical="6dp" android:text="● Diterima: 5" android:textColor="#15803D" android:textSize="11sp" android:textStyle="bold"/>
+            <TextView android:id="@+id/tvBadgeDitolak" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginHorizontal="4dp" android:background="#FEE2E2" android:paddingHorizontal="12dp" android:paddingVertical="6dp" android:text="● Ditolak: 2" android:textColor="#B91C1C" android:textSize="11sp" android:textStyle="bold"/>
+            <TextView android:id="@+id/tvBadgeMenunggu" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginHorizontal="4dp" android:background="#FEF3C7" android:paddingHorizontal="12dp" android:paddingVertical="6dp" android:text="● Menunggu: 6" android:textColor="#B45309" android:textSize="11sp" android:textStyle="bold"/>
+            <TextView android:id="@+id/tvBadgeBelum" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginHorizontal="4dp" android:background="#F1F5F9" android:paddingHorizontal="12dp" android:paddingVertical="6dp" android:text="● Belum: 1" android:textColor="#475569" android:textSize="11sp" android:textStyle="bold"/>
+        </LinearLayout>
+    </HorizontalScrollView>
+    <!--  4. HEADER KOLOM DAFTAR  -->
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:background="#E2E8F0" android:orientation="horizontal" android:paddingHorizontal="16dp" android:paddingVertical="8dp">
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="NAMA PENDAFTAR" android:textColor="#475569" android:textSize="11sp" android:textStyle="bold"/>
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="STATUS" android:textColor="#475569" android:textSize="11sp" android:textStyle="bold"/>
+    </LinearLayout>
+    <!--  5. LISTVIEW DAFTAR PENDAFTAR (Disambungkan dengan ContextMenu di Kotlin)  -->
+    <ListView android:id="@+id/lvStatusDaftarUlang" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:divider="#F1F5F9" android:dividerHeight="1dp"/>
 </LinearLayout>
