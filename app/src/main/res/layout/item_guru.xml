@@ -54,7 +54,9 @@
                 style="@style/SDN.Text.Caption"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="2dp" />
+                android:layout_marginTop="2dp"
+                android:maxLines="2"
+                android:ellipsize="end" />
         </LinearLayout>
 
         <TextView
@@ -62,6 +64,9 @@
             style="@style/SDN.Badge"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:maxWidth="120dp"
+            android:maxLines="2"
+            android:ellipsize="end"
             android:background="@drawable/bg_badge_neutral"
             android:textColor="@color/sdn_navy" />
     </LinearLayout>

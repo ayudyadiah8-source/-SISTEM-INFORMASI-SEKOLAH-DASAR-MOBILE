@@ -12,6 +12,7 @@
     <color name="sdn_amber">#B45309</color>
     <color name="sdn_amber_light">#FEF3C7</color>
     <color name="sdn_bg">#F3F5F9</color>
+    <color name="sdn_bg_light">#F8FAFC</color>
     <color name="sdn_white">#FFFFFF</color>
     <color name="sdn_text">#1E293B</color>
     <color name="sdn_gray_text">#64748B</color>

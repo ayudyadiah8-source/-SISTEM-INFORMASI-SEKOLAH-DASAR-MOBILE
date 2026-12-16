@@ -6,9 +6,7 @@
     android:background="@color/sdn_bg"
     android:orientation="vertical">
 
-    <include
-        android:id="@+id/topBar"
-        layout="@layout/layout_top_bar" />
+    <include android:id="@+id/topBar" layout="@layout/layout_top_bar" />
 
     <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
@@ -21,35 +19,10 @@
             android:orientation="vertical"
             android:padding="16dp">
 
-            <com.google.android.material.button.MaterialButtonToggleGroup
-                android:id="@+id/tgModeAbsen"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                app:selectionRequired="true"
-                app:singleSelection="true">
-
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btnModeAbsen"
-                    style="?attr/materialButtonOutlinedStyle"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:text="Absen" />
-
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btnModeDaftar"
-                    style="?attr/materialButtonOutlinedStyle"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:text="Daftarkan Wajah" />
-            </com.google.android.material.button.MaterialButtonToggleGroup>
-
             <com.google.android.material.card.MaterialCardView
                 style="@style/SDN.Card"
                 android:layout_width="match_parent"
-                android:layout_height="320dp"
-                android:layout_marginTop="12dp">
+                android:layout_height="300dp">
 
                 <FrameLayout
                     android:layout_width="match_parent"
@@ -63,7 +36,7 @@
 
                     <View
                         android:layout_width="200dp"
-                        android:layout_height="260dp"
+                        android:layout_height="240dp"
                         android:layout_gravity="center"
                         android:background="@drawable/bg_face_frame" />
 
@@ -75,16 +48,32 @@
                         android:background="#80000000"
                         android:gravity="center"
                         android:padding="8dp"
-                        android:text="Arahkan wajah ke dalam bingkai"
+                        android:text="Memuat model wajah..."
                         android:textColor="@color/sdn_white"
-                        android:textSize="12sp" />
+                        android:textSize="13sp" />
                 </FrameLayout>
             </com.google.android.material.card.MaterialCardView>
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/tilPilihGuru"
+                style="@style/SDN.Input.Dropdown"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:hint="Pilih guru untuk absensi"
+                app:boxBackgroundColor="@color/sdn_white">
+
+                <AutoCompleteTextView
+                    android:id="@+id/actvPilihGuru"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="none" />
+            </com.google.android.material.textfield.TextInputLayout>
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
+                android:layout_marginTop="8dp"
                 android:gravity="center_vertical"
                 android:orientation="horizontal">
 
@@ -102,23 +91,6 @@
                     android:layout_height="wrap_content"
                     android:layout_marginStart="8dp" />
             </LinearLayout>
-
-            <com.google.android.material.textfield.TextInputLayout
-                android:id="@+id/tilPilihGuru"
-                style="@style/SDN.Input.Dropdown"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:hint="Pilih guru yang didaftarkan"
-                android:visibility="gone"
-                app:boxBackgroundColor="@color/sdn_white">
-
-                <AutoCompleteTextView
-                    android:id="@+id/actvPilihGuru"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:inputType="none" />
-            </com.google.android.material.textfield.TextInputLayout>
 
             <com.google.android.material.progressindicator.LinearProgressIndicator
                 android:id="@+id/progressAbsen"
