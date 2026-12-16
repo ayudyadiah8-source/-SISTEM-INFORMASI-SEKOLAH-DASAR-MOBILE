@@ -138,7 +138,7 @@
                             style="@style/SDN.Text.Caption"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Disetujui" />
+                            android:text="Diterima" />
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>
 
@@ -177,7 +177,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="horizontal"
-                android:weightSum="2">
+                android:weightSum="1">
 
                 <com.google.android.material.card.MaterialCardView
                     android:id="@+id/cardGuruAdmin"
@@ -212,39 +212,7 @@
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>
 
-                <com.google.android.material.card.MaterialCardView
-                    android:id="@+id/cardKelasAdmin"
-                    style="@style/SDN.Card"
-                    android:layout_width="0dp"
-                    android:layout_height="72dp"
-                    android:layout_margin="4dp"
-                    android:layout_weight="1"
-                    android:clickable="true"
-                    android:focusable="true">
-
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="match_parent"
-                        android:gravity="center"
-                        android:orientation="horizontal">
-
-                        <ImageView
-                            android:layout_width="22dp"
-                            android:layout_height="22dp"
-                            android:contentDescription="@null"
-                            android:src="@drawable/ic_thermostat"
-                            app:tint="@color/sdn_green" />
-
-                        <TextView
-                            style="@style/SDN.Text.Title"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginStart="8dp"
-                            android:text="Kondisi Kelas"
-                            android:textSize="13sp" />
-                    </LinearLayout>
-                </com.google.android.material.card.MaterialCardView>
-            </LinearLayout>
+                            </LinearLayout>
 
             <com.google.android.material.card.MaterialCardView
                 style="@style/SDN.Card"

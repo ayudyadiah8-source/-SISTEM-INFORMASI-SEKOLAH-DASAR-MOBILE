@@ -33,7 +33,7 @@
                     android:layout_height="match_parent"
                     android:contentDescription="Gedung SDN Pojok 2"
                     android:scaleType="centerCrop"
-                    android:src="@drawable/sekolah" />
+                    android:src="@drawable/foto_beranda" />
 
                 <View
                     android:layout_width="match_parent"
@@ -54,15 +54,6 @@
                         app:cardCornerRadius="14dp"
                         app:cardElevation="0dp">
 
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:paddingHorizontal="12dp"
-                            android:paddingVertical="4dp"
-                            android:text="Website Resmi Sekolah"
-                            android:textColor="@color/sdn_white"
-                            android:textSize="11sp"
-                            android:textStyle="bold" />
                     </com.google.android.material.card.MaterialCardView>
 
                     <TextView
@@ -91,7 +82,7 @@
                 android:layout_marginTop="16dp"
                 android:orientation="horizontal"
                 android:paddingHorizontal="12dp"
-                android:weightSum="4">
+                android:weightSum="3">
 
                 <com.google.android.material.card.MaterialCardView
                     android:id="@+id/cardMenuDaftarUlang"
@@ -222,49 +213,7 @@
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>
 
-                <com.google.android.material.card.MaterialCardView
-                    android:id="@+id/cardMenuKelas"
-                    style="@style/SDN.Card"
-                    android:layout_width="0dp"
-                    android:layout_height="92dp"
-                    android:layout_margin="4dp"
-                    android:layout_weight="1"
-                    android:clickable="true"
-                    android:focusable="true">
-
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="match_parent"
-                        android:gravity="center"
-                        android:orientation="vertical"
-                        android:padding="6dp">
-
-                        <FrameLayout
-                            android:layout_width="38dp"
-                            android:layout_height="38dp"
-                            android:background="@drawable/bg_icon_circle"
-                            android:backgroundTint="@color/sdn_green_light">
-
-                            <ImageView
-                                android:layout_width="20dp"
-                                android:layout_height="20dp"
-                                android:layout_gravity="center"
-                                android:contentDescription="@null"
-                                android:src="@drawable/ic_thermostat"
-                                app:tint="@color/sdn_green" />
-                        </FrameLayout>
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="8dp"
-                            android:text="Kondisi Kelas"
-                            android:textColor="@color/sdn_green"
-                            android:textSize="10sp"
-                            android:textStyle="bold" />
-                    </LinearLayout>
-                </com.google.android.material.card.MaterialCardView>
-            </LinearLayout>
+                            </LinearLayout>
 
             <!-- Status pendaftaran + cek NISN -->
             <com.google.android.material.card.MaterialCardView
@@ -357,96 +306,6 @@
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
-            <!-- Ringkasan IoT -->
-            <com.google.android.material.card.MaterialCardView
-                style="@style/SDN.Card"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginHorizontal="16dp"
-                android:layout_marginTop="12dp">
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:padding="16dp">
-
-                    <TextView
-                        style="@style/SDN.Text.Section"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Kondisi Kelas (IoT)" />
-
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="12dp"
-                        android:gravity="center_vertical"
-                        android:orientation="horizontal"
-                        android:weightSum="3">
-
-                        <LinearLayout
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:orientation="vertical">
-
-                            <TextView
-                                android:id="@+id/tvSuhuRingkas"
-                                style="@style/SDN.Text.Title"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="—°C"
-                                android:textSize="20sp" />
-
-                            <TextView
-                                style="@style/SDN.Text.Caption"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="Suhu" />
-                        </LinearLayout>
-
-                        <LinearLayout
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:orientation="vertical">
-
-                            <TextView
-                                android:id="@+id/tvLembapRingkas"
-                                style="@style/SDN.Text.Title"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="—%"
-                                android:textSize="20sp" />
-
-                            <TextView
-                                style="@style/SDN.Text.Caption"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="Kelembapan" />
-                        </LinearLayout>
-
-                        <TextView
-                            android:id="@+id/tvStatusIot"
-                            style="@style/SDN.Badge"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:background="@drawable/bg_badge_neutral"
-                            android:text="Offline"
-                            android:textColor="@color/sdn_gray_text" />
-                    </LinearLayout>
-
-                    <com.google.android.material.button.MaterialButton
-                        android:id="@+id/btnLihatKelas"
-                        style="@style/SDN.Button.Outline"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="12dp"
-                        android:text="Lihat Detail Monitoring" />
-                </LinearLayout>
-            </com.google.android.material.card.MaterialCardView>
-
             <!-- Informasi sekolah (WebView) -->
             <com.google.android.material.card.MaterialCardView
                 style="@style/SDN.Card"
@@ -493,82 +352,8 @@
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
-            <!-- Sambutan + video -->
-            <com.google.android.material.card.MaterialCardView
-                style="@style/SDN.Card"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginHorizontal="16dp"
-                android:layout_marginTop="12dp">
 
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:padding="16dp">
 
-                    <TextView
-                        style="@style/SDN.Text.Section"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Sambutan Kepala Sekolah" />
-
-                    <TextView
-                        style="@style/SDN.Text.Body"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="8dp"
-                        android:lineSpacingExtra="3dp"
-                        android:text="SDN Pojok 2 Kota Kediri berkomitmen memberikan pendidikan berkualitas, membentuk karakter mulia, serta mempersiapkan generasi unggul di masa depan." />
-
-                    <com.google.android.material.card.MaterialCardView
-                        android:layout_width="match_parent"
-                        android:layout_height="175dp"
-                        android:layout_marginTop="14dp"
-                        app:cardCornerRadius="12dp"
-                        app:cardElevation="0dp">
-
-                        <FrameLayout
-                            android:id="@+id/flVideoContainer"
-                            android:layout_width="match_parent"
-                            android:layout_height="match_parent">
-
-                            <ImageView
-                                android:id="@+id/ivThumbnailVideo"
-                                android:layout_width="match_parent"
-                                android:layout_height="match_parent"
-                                android:contentDescription="Pratinjau video sambutan"
-                                android:scaleType="centerCrop"
-                                android:src="@drawable/sekolah" />
-
-                            <FrameLayout
-                                android:layout_width="56dp"
-                                android:layout_height="56dp"
-                                android:layout_gravity="center"
-                                android:background="@drawable/bg_icon_circle"
-                                android:backgroundTint="#E6FFFFFF">
-
-                                <ImageView
-                                    android:layout_width="28dp"
-                                    android:layout_height="28dp"
-                                    android:layout_gravity="center"
-                                    android:contentDescription="@null"
-                                    android:src="@drawable/ic_play_arrow"
-                                    app:tint="@color/sdn_navy" />
-                            </FrameLayout>
-                        </FrameLayout>
-                    </com.google.android.material.card.MaterialCardView>
-
-                    <com.google.android.material.button.MaterialButton
-                        android:id="@+id/btnPutarVideo"
-                        style="@style/SDN.Button"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="14dp"
-                        android:text="Putar Video Sambutan"
-                        app:icon="@drawable/ic_play_arrow" />
-                </LinearLayout>
-            </com.google.android.material.card.MaterialCardView>
         </LinearLayout>
     </ScrollView>
 </LinearLayout>

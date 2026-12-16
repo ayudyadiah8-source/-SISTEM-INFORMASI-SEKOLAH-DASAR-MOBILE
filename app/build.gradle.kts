@@ -1,7 +1,17 @@
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.google.gms.google.services)
+    alias(libs.plugins.kotlin.serialization)
 }
+
+val localProps = Properties().apply {
+    val f = rootProject.file("local.properties")
+    if (f.exists()) f.inputStream().use { load(it) }
+}
+
+fun prop(key: String, default: String = ""): String = localProps.getProperty(key, default)
 
 android {
     namespace = "hapsari.ayudyadiah.sdnpojok2app"
@@ -15,6 +25,12 @@ android {
         versionName = "1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+
+        buildConfigField("String", "BASE_URL", "\"${prop("sdn.baseUrl", "http://192.168.100.6:8000/api")}\"")
+        buildConfigField("String", "SUPABASE_URL", "\"${prop("supabase.url")}\"")
+        buildConfigField("String", "SUPABASE_KEY", "\"${prop("supabase.key")}\"")
+        buildConfigField("String", "AES_KEY_B64", "\"${prop("aes.key")}\"")
+        buildConfigField("String", "HMAC_KEY_B64", "\"${prop("hmac.key")}\"")
     }
 
     buildTypes {
@@ -29,6 +45,7 @@ android {
 
     buildFeatures {
         viewBinding = true
+        buildConfig = true
     }
 
     compileOptions {
@@ -43,21 +60,41 @@ dependencies {
     implementation(libs.material)
     implementation(libs.androidx.activity)
     implementation(libs.androidx.constraintlayout)
-    implementation("io.github.jan-tennert.supabase:storage-kt:2.0.0")
-    implementation("io.ktor:ktor-client-cio:2.3.7")
+    implementation(libs.androidx.lifecycle.runtime.ktx)
+    implementation(libs.androidx.swiperefreshlayout)
+    implementation(libs.androidx.recyclerview)
+    implementation(libs.androidx.exifinterface)
 
-    implementation("com.android.volley:volley:1.2.1")
+    // CameraX (absensi wajah, kamera dokumen)
+    implementation(libs.androidx.camera.camera2)
+    implementation(libs.androidx.camera.analysis)
+    implementation(libs.androidx.camera.lifecycle)
+    implementation(libs.androidx.camera.view)
+    implementation(libs.tensorflow.lite)
 
-    // Firebase
-    implementation(platform("com.google.firebase:firebase-bom:32.7.0"))
-    implementation("com.google.firebase:firebase-auth-ktx")
-    implementation("com.google.firebase:firebase-messaging-ktx")
-    implementation("com.google.firebase:firebase-firestore-ktx")
-    implementation("com.google.firebase:firebase-inappmessaging-display-ktx")
-    implementation("com.google.firebase:firebase-analytics-ktx")
+    // OpenStreetMap
+    implementation(libs.osmdroid.android)
 
-    // --> FITUR 22: Google Maps <--
-    implementation("com.google.android.gms:play-services-maps:18.2.0")
+    // Volley (REST ke Laravel)
+    implementation(libs.volley)
+
+    // Supabase Storage
+    implementation(libs.supabase.storage.kt)
+    implementation(libs.ktor.client.cio)
+    implementation(libs.ktor.client.content.negotiation)
+    implementation(libs.ktor.serialization.kotlinx.json)
+    implementation(libs.kotlinx.serialization.json)
+
+    // Firebase (BOM mengatur versi semua artefak)
+    implementation(platform(libs.firebase.bom))
+    implementation(libs.firebase.ai)
+    implementation(libs.firebase.auth)
+    implementation(libs.firebase.firestore)
+    implementation(libs.firebase.appcheck.debug)
+    implementation(libs.firebase.appcheck.playintegrity)
+    implementation(libs.firebase.messaging)
+    implementation(libs.firebase.analytics)
+    implementation(libs.firebase.inappmessaging.display)
 
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)

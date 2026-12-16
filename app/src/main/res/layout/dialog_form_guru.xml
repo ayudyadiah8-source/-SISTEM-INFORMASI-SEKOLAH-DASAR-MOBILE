@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <TextView
+            android:id="@+id/tvJudulGuru"
+            style="@style/SDN.Text.Section"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Tambah Guru" />
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/tilNamaGuru"
+            style="@style/SDN.Input"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:hint="Nama lengkap *">
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/etNamaGuru"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="textCapWords" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/tilNipGuru"
+            style="@style/SDN.Input"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:hint="NIP (18 digit) *">
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/etNipGuru"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="number"
+                android:maxLength="18" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/tilBagianGuru"
+            style="@style/SDN.Input"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:hint="Bagian / tugas *">
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/etBagianGuru"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="textCapSentences" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/tilLulusanGuru"
+            style="@style/SDN.Input"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:hint="Lulusan / pendidikan (satu per baris)">
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/etLulusanGuru"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="top|start"
+                android:inputType="textCapSentences|textMultiLine"
+                android:minLines="2" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/tilKompetensiGuru"
+            style="@style/SDN.Input"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:hint="Kompetensi (satu per baris)">
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/etKompetensiGuru"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="top|start"
+                android:inputType="textCapSentences|textMultiLine"
+                android:minLines="2" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnPilihFotoGuru"
+            style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="Pilih foto (opsional)"
+            android:textColor="@color/sdn_navy"
+            app:icon="@drawable/ic_person"
+            app:iconTint="@color/sdn_navy" />
+    </LinearLayout>
+</ScrollView>

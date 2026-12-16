@@ -52,21 +52,39 @@
                     android:id="@+id/btnRute"
                     style="@style/SDN.Button"
                     android:layout_width="0dp"
-                    android:layout_height="wrap_content"
+                    android:layout_height="48dp"
                     android:layout_marginEnd="6dp"
                     android:layout_weight="1"
+                    android:minWidth="0dp"
+                    android:paddingHorizontal="4dp"
+                    android:gravity="center"
+                    android:textSize="12sp"
                     android:text="Rute ke Sekolah"
-                    app:icon="@drawable/ic_directions" />
+                    android:insetLeft="0dp"
+                    android:insetRight="0dp"
+                    android:insetTop="0dp"
+                    android:insetBottom="0dp"
+                    app:icon="@drawable/ic_directions"
+                    app:iconPadding="4dp" />
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnArea"
                     style="@style/SDN.Button.Outline"
                     android:layout_width="0dp"
-                    android:layout_height="wrap_content"
+                    android:layout_height="48dp"
                     android:layout_marginStart="6dp"
                     android:layout_weight="1"
+                    android:minWidth="0dp"
+                    android:paddingHorizontal="4dp"
+                    android:gravity="center"
+                    android:textSize="12sp"
                     android:text="Area Sekolah"
-                    app:icon="@drawable/ic_location_on" />
+                    android:insetLeft="0dp"
+                    android:insetRight="0dp"
+                    android:insetTop="0dp"
+                    android:insetBottom="0dp"
+                    app:icon="@drawable/ic_location_on"
+                    app:iconPadding="4dp" />
             </LinearLayout>
 
             <TextView
@@ -149,7 +167,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="14dp"
-                        android:text="Sejarah, Struktur & Fasilitas"
+                        android:text="Sejarah, Struktur &amp; Fasilitas"
                         app:icon="@drawable/ic_language" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>

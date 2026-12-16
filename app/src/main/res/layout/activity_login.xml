@@ -145,20 +145,6 @@
                     android:layout_marginTop="12dp"
                     android:text="Login Masuk" />
 
-                <TextView
-                    style="@style/SDN.Text.Caption"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginVertical="10dp"
-                    android:gravity="center"
-                    android:text="atau" />
-
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btnPublik"
-                    style="@style/SDN.Button.Outline"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="Masuk sebagai Publik" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
